@@ -3,14 +3,18 @@
 .parentDiv {
     width: 100vw;
     height: 100vh;
+    display: grid;
+    grid-template-columns: 65vw 35vw;
+    grid-template-rows: 15vh 85vh;
 }
 
 .topNavBarDiv {
-    width: 100vw;
-    height: 15vh;
+    width: auto;
+    height: auto;
     display: flex;
     background-color: var(--bg-navbar);
     align-items: center;
+    grid-area: 1 / 1 / span 1 / span 2;
 
 }
 
@@ -66,14 +70,14 @@
 
 
 .cardContainerParent {
-    width: 60%;
-    height: 85vh;
+    width: auto;
+    height: auto;
 }
 
 .cardContainerDivRow1 {
     width: 100%;
-    /*Lowk think all of this could be optimized into a single div, idk tho its lowk really complex and I'm not too versed in css grid */
-    height: 28.57%;
+    /*Lowk think all of this could be optimized into a single div, (one grid with 6 rows and 3 columns?)idk tho its lowk really complex and I'm not too versed in css grid */
+    height: 30%;
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     grid-template-rows: auto;
@@ -81,28 +85,18 @@
 
 .cardContainerDivRow2 {
     width: 100%;
-    height: 35.71%;
+    height: 70%;
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: auto;
 }
 
-.cardContainerDivRow3 {
-    width: 100%;
-    height: 35.71%;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-template-rows: auto;
-}
 
 .winrateCard,
 .accuracyCard,
-.gamesAnalyzedCard,
-.recommendedPracticeCard,
-.performanceCard,
-.latestGamesCard,
-.recentInsightsCard,
-.statsCard {
+.insightsCard,
+.ratingProgressCard,
+.recentGamesCard {
     background-color: var(--bg-card);
     width: auto;
     height: auto;
@@ -139,7 +133,9 @@
     color: var(--text-muted);
 }
 
-.winrateCard {
+.winrateCard,
+.accuracyCard,
+.insightsCard {
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr 1fr 1fr;
@@ -171,7 +167,21 @@
     font-size: 115%;
     margin-left: 5%;
 }
-.winrateGraph {
-    grid-area: 1 / 2 / span 3 / span 1;
+
+.ratingProgressCard {
+    display: grid;
     
+}
+
+.recentGamesCard {
+    display: grid;
+}
+.boardDBContainer {
+    width: auto;
+    height: auto;
+    margin: 1em;
+}
+
+.tempBoard {
+    height: 100%;
 }
