@@ -4,21 +4,16 @@ import './dashboard/dashboard.css';
 import logo from '/public/Logo-Main.png';
 import tempBoard from '/public/temp-db-image.png';
 import Image, { StaticImageData } from "next/image";
-import { House } from 'lucide-react';         //all of these are icons from a public library, https://lucide.dev/icons/
-import { ChartNoAxesCombined } from 'lucide-react';
-import { Book } from 'lucide-react';
+
 import { Target } from 'lucide-react';
-import { TrendingUp } from 'lucide-react';
-import { CircleUserRound } from 'lucide-react';
-import { Bell } from 'lucide-react';
 import { ChartLine } from 'lucide-react';
 import { ArrowUp } from 'lucide-react';
-import { ArrowDown } from 'lucide-react';
-import { Dumbbell } from 'lucide-react';
+import { ArrowDown } from 'lucide-react'; 
 import { Search } from 'lucide-react';
 import { Trophy } from 'lucide-react';
 import { History } from 'lucide-react';
 import TopNavBar from "@/components/navigation/TopNavBar";
+import WinRateCard from "@/components/dashboard/WinRateCard";
 
 export default function Dashboard() {
   return (
@@ -27,18 +22,7 @@ export default function Dashboard() {
       <div className="cardContainerParent">
         <div className="cardContainerDivRow1">
 
-          <div className="winrateCard">
-            <div className="headerContainer">
-              <span className="row1Icon"><Trophy size={40} /> </span>
-              <span className="row1Title">Win Rate</span>
-            </div>
-            <span className="row1Stat">XX.X%</span>
-            <div className="improvementInfoContainer">
-              <span className="row1ImprovementStat"><ArrowUp /> +XX.X%</span>
-              <span className="row1ImprovementText">vs. last month </span>
-            </div>
-            <div className="winrateGraph"></div>
-          </div>
+          <WinRateCard />
 
           <div className="accuracyCard">
             <div className="headerContainer">

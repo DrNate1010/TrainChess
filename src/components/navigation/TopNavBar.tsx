@@ -1,12 +1,7 @@
 import Image, { StaticImageData } from "next/image";
 import logo from '/public/Logo-Main.png';
-import { House } from 'lucide-react';         //all of these are icons from a public library, https://lucide.dev/icons/
-import { ChartNoAxesCombined } from 'lucide-react';
-import { Book } from 'lucide-react';
-import { Dumbbell } from 'lucide-react';
-import { TrendingUp } from 'lucide-react';
-import { CircleUserRound } from 'lucide-react';
-import { Bell } from 'lucide-react';
+import { House, ChartNoAxesCombined, Book, Dumbbell, TrendingUp, CircleUserRound, Bell} from 'lucide-react';         //all of these are icons from a public library, https://lucide.dev/icons/
+
 
 function TopNavBar() {
     return (

@@ -1,197 +1,309 @@
 @import url('../globals.css');
-
+ 
+/* ---------- Page layout ---------- */
 .parentDiv {
-    width: 100vw;
+    width: 100%;
     height: 100vh;
+    height: 100dvh;
     display: grid;
-    grid-template-columns: 65vw 35vw;
-    grid-template-rows: 15vh 85vh;
+    grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
+    grid-template-rows: 68px minmax(0, 1fr);
+    overflow: hidden;
 }
-
+ 
+.parentDiv *,
+.parentDiv *::before,
+.parentDiv *::after {
+    box-sizing: border-box;
+}
+ 
+/* ---------- Nav bar ---------- */
 .topNavBarDiv {
-    width: auto;
-    height: auto;
-    display: flex;
-    background-color: var(--bg-navbar);
-    align-items: center;
     grid-area: 1 / 1 / span 1 / span 2;
-
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 0 24px;
+    background-color: var(--bg-navbar);
+    border-bottom: 1px solid var(--border-primary);
 }
-
+ 
 .navBarLogo {
-    height: auto;
-    width: 10%;
-    margin-right: 9%;
-    margin-top: 1%;
+    height: 48px;
+    width: auto;
+    margin-right: 32px;
 }
-
+ 
 .dashboardButton,
 .analysisButton,
 .openingsButton,
 .trainingButton,
 .progressButton {
-    height: 40%;
-    width: 8%;
-    margin-left: 1%;
-    border-radius: 25px;
-    color: var(--text-secondary);
-    cursor: pointer;
     display: inline-flex;
-    justify-content: center;
     align-items: center;
-    gap: 10px;
-    background-color: var(--bg-elevated);
-    border: 1px solid var(--border-primary);
-    padding: 0 5px;
-    font-size: clamp(12px, 2vh, 18px);
+    justify-content: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
     white-space: nowrap;
-}
-
-
-.progressButton {
-    margin-right: 20%;
-}
-
-.dashboardButton {
-    margin-left: 6%;
-}
-
-.notifButton,
-.profileButton {
-    height: auto;
-    width: auto;
-    margin-left: 2vw;
-    background-color: var(--bg-navbar);
-    color: var(--text-muted);
-    border: none;
     cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
 }
-
-
-
-.cardContainerParent {
-    width: auto;
-    height: auto;
-    grid-area: 2 / 1 / span 1 / span 1;
-}
-
-.cardContainerDivRow1 {
-    width: 100%;
-    /*Lowk think all of this could be optimized into a single div, (one grid with 6 rows and 3 columns?)idk tho its lowk really complex and I'm not too versed in css grid */
-    height: 30%;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-template-rows: auto;
-}
-
-.cardContainerDivRow2 {
-    width: 100%;
-    height: 70%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto;
-}
-
-
-.winrateCard,
-.accuracyCard,
-.insightsCard,
-.ratingProgressCard,
-.recentGamesCard {
-    background-color: var(--bg-card);
-    width: auto;
-    height: auto;
-    margin: 2cqb;
-    border-radius: 20px;
-    border: 1px solid var(--border-primary);
-}
-
+ 
 .dashboardButton:hover,
 .analysisButton:hover,
 .openingsButton:hover,
 .trainingButton:hover,
 .progressButton:hover {
     background-color: var(--card-hover);
-}
-
-.row1Icon {
-    color: var(--blue-primary);
-}
-
-.row1Title {
-    color: var(--text-secondary);
-}
-
-.row1Stat {
     color: var(--text-primary);
 }
-
-.row1ImprovementStat {
-    color: var(--success);
-}
-
-.row1ImprovementText {
+ 
+.notifButton,
+.profileButton {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
     color: var(--text-muted);
+    cursor: pointer;
 }
-
+ 
+.notifButton { margin-left: auto; }
+ 
+.notifButton:hover,
+.profileButton:hover {
+    background-color: var(--card-hover);
+    color: var(--text-primary);
+}
+ 
+/* ---------- Card area ---------- */
+.cardContainerParent {
+    grid-area: 2 / 1;
+    display: grid;
+    grid-template-rows: minmax(150px, 28fr) minmax(360px, 72fr);
+    gap: 16px;
+    min-width: 0;
+    min-height: 0;
+    padding: 16px;
+    overflow: auto;
+}
+ 
+.cardContainerDivRow1,
+.cardContainerDivRow2 {
+    display: grid;
+    gap: 16px;
+    min-height: 0;
+}
+ 
+.cardContainerDivRow1 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cardContainerDivRow2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ 
 .winrateCard,
 .accuracyCard,
-.insightsCard {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr 1fr;
-}
-
-.headerContainer {
+.gamesAnalyzedCard,
+.ratingProgressCard,
+.recentGamesCard {
     display: flex;
-    grid-area: 1/1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    padding: 20px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: 16px;
+}
+ 
+/* ---------- Card headers ---------- */
+.headerContainer,
+.ratingHeader {
+    display: flex;
     align-items: center;
-    gap: 0.2vw;
-    font-size: 125%;
-    margin-left: 5%;
-    font-weight: bold;
+    gap: 10px;
+    font-size: 1rem;
+    font-weight: 600;
 }
-
+ 
+.row1Icon,
+.row2Icon,
+.ratingIcon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background-color: var(--bg-elevated);
+    color: var(--blue-primary);
+}
+ 
+.row1Icon svg,
+.row2Icon svg,
+.ratingIcon svg {
+    width: 20px;
+    height: 20px;
+}
+ 
+.row1Title,
+.row2Title,
+.ratingTitle {
+    color: var(--text-primary);
+}
+ 
+/* ---------- Stat cards (top row) ---------- */
+.winrateCard,
+.accuracyCard,
+.gamesAnalyzedCard {
+    justify-content: space-between;
+    gap: 8px;
+}
+ 
 .row1Stat {
-    grid-area: 2/1;
-    font-size: 200%;
-    align-self: center;
-    margin-left: 5%;
+    color: var(--text-primary);
+    font-size: clamp(1.8rem, 3vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
 }
-
+ 
 .improvementInfoContainer {
     display: flex;
-    grid-area: 3/1;
-    align-items: flex-end;
-    gap: 0.2vw;
-    margin-bottom: 0.5vh;
-    font-size: 115%;
-    margin-left: 5%;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 0.85rem;
 }
-
-.ratingProgressCard {
-    display: grid;
-    
+ 
+.row1ImprovementStat {
+    color: var(--success);
+    font-weight: 600;
 }
-
+ 
+.row1ImprovementText { color: var(--text-muted); }
+ 
+/* ---------- Large cards (bottom row) ---------- */
+.ratingProgressCard,
 .recentGamesCard {
-    display: grid;
+    gap: 16px;
 }
+ 
+.recentGamesCard { overflow: auto; }
+ 
+.timeControlOption {
+    margin-left: auto;
+    padding: 6px 14px;
+    border: 1px solid var(--border-primary);
+    border-radius: 999px;
+    background-color: var(--bg-elevated);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+ 
+.timeControlOption:hover {
+    background-color: var(--card-hover);
+    color: var(--text-primary);
+}
+ 
+.ratingChart {
+    flex: 1;
+    min-width: 0;
+    min-height: 180px;
+}
+ 
+.ratingFooter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-primary);
+}
+ 
+.ratingLabel {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+ 
+.ratingNum {
+    color: var(--text-primary);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+ 
+.ratingProgress {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background-color: var(--bg-elevated);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+ 
+.ratingProgress.up { color: var(--success); }
+.ratingProgress.down { color: var(--danger, #ef4444); }
+ 
+/* ---------- Board ---------- */
 .boardDBContainer {
+    grid-area: 2 / 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 100%;
     height: 100%;
     min-width: 0;
     min-height: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    padding: 16px;
+    container-type: size;
 }
-
+ 
 .tempBoard {
-    width: min(95%, 85vh);
-    aspect-ratio: 1 / 1;
+    grid-area: 2 / 2;
+    place-self: center;
+    width: min(100% - 32px, 100dvh - 100px);
     height: auto;
-    grid-area: 2 / 2 / span 1 / span 1;
-    justify-self: center;
-    align-self: center;
+    aspect-ratio: 1 / 1;
 }
+ 
+.boardDBContainer .tempBoard { width: min(100cqw, 100cqh); }
+ 
+/* ---------- Narrow screens ---------- */
+@media (max-width: 1100px) {
+    .parentDiv {
+        height: auto;
+        min-height: 100dvh;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 68px auto auto;
+        overflow: visible;
+    }
+    .topNavBarDiv { grid-area: 1 / 1; overflow-x: auto; }
+    .cardContainerParent { grid-area: 2 / 1; overflow: visible; }
+    .boardDBContainer { grid-area: 3 / 1; container-type: normal; }
+    .tempBoard { grid-area: 3 / 1; width: min(100% - 32px, 600px); }
+    .boardDBContainer .tempBoard { width: min(100%, 600px); }
+}
+ 
+@media (max-width: 700px) {
+    .cardContainerDivRow1,
+    .cardContainerDivRow2 { grid-template-columns: minmax(0, 1fr); }
+    .cardContainerParent { grid-template-rows: auto auto; }
+}
+ 
