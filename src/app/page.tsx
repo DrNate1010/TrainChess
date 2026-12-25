@@ -17,6 +17,7 @@ import WinRateCard from "@/components/dashboard/WinRateCard";
 import AccuracyCard from "@/components/dashboard/AccuracyCard";
 import GamesAnalyzedCard from "@/components/dashboard/GamesAnalyzedCard";
 import RatingProgressCard from "@/components/dashboard/RatingProgressCard";
+import RecentGamesCard from "@/components/dashboard/RecentGamesCard";
 
 export default function Dashboard() {
   return (
@@ -34,12 +35,7 @@ export default function Dashboard() {
 
           <RatingProgressCard />
 
-          <div className="recentGamesCard">
-            <div className="headerContainer">
-              <span className="row1Icon"><History size={40} /> </span>
-              <span className="row1Title">Recent Games</span>
-            </div>
-          </div>
+          <RecentGamesCard />
         </div>
       </div>
 

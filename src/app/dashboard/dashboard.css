@@ -1,5 +1,5 @@
 @import url('../globals.css');
- 
+
 /* ---------- Page layout ---------- */
 .parentDiv {
     width: 100%;
@@ -7,16 +7,16 @@
     height: 100dvh;
     display: grid;
     grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
-    grid-template-rows: 68px minmax(0, 1fr);
+    grid-template-rows: 80px minmax(0, 1fr);
     overflow: hidden;
 }
- 
+
 .parentDiv *,
 .parentDiv *::before,
 .parentDiv *::after {
     box-sizing: border-box;
 }
- 
+
 /* ---------- Nav bar ---------- */
 .topNavBarDiv {
     grid-area: 1 / 1 / span 1 / span 2;
@@ -28,13 +28,14 @@
     background-color: var(--bg-navbar);
     border-bottom: 1px solid var(--border-primary);
 }
- 
+
 .navBarLogo {
-    height: 48px;
+    height: 64px;
+    flex-shrink: 0;
     width: auto;
     margin-right: 32px;
 }
- 
+
 .dashboardButton,
 .analysisButton,
 .openingsButton,
@@ -56,7 +57,7 @@
     cursor: pointer;
     transition: background-color 0.15s, color 0.15s;
 }
- 
+
 .dashboardButton:hover,
 .analysisButton:hover,
 .openingsButton:hover,
@@ -65,7 +66,7 @@
     background-color: var(--card-hover);
     color: var(--text-primary);
 }
- 
+
 .notifButton,
 .profileButton {
     display: grid;
@@ -80,15 +81,17 @@
     color: var(--text-muted);
     cursor: pointer;
 }
- 
-.notifButton { margin-left: auto; }
- 
+
+.notifButton {
+    margin-left: auto;
+}
+
 .notifButton:hover,
 .profileButton:hover {
     background-color: var(--card-hover);
     color: var(--text-primary);
 }
- 
+
 /* ---------- Card area ---------- */
 .cardContainerParent {
     grid-area: 2 / 1;
@@ -100,17 +103,22 @@
     padding: 16px;
     overflow: auto;
 }
- 
+
 .cardContainerDivRow1,
 .cardContainerDivRow2 {
     display: grid;
     gap: 16px;
     min-height: 0;
 }
- 
-.cardContainerDivRow1 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.cardContainerDivRow2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
- 
+
+.cardContainerDivRow1 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cardContainerDivRow2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .winrateCard,
 .accuracyCard,
 .gamesAnalyzedCard,
@@ -125,7 +133,7 @@
     border: 1px solid var(--border-primary);
     border-radius: 16px;
 }
- 
+
 /* ---------- Card headers ---------- */
 .headerContainer,
 .ratingHeader {
@@ -135,7 +143,7 @@
     font-size: 1rem;
     font-weight: 600;
 }
- 
+
 .row1Icon,
 .row2Icon,
 .ratingIcon {
@@ -148,20 +156,20 @@
     background-color: var(--bg-elevated);
     color: var(--blue-primary);
 }
- 
+
 .row1Icon svg,
 .row2Icon svg,
 .ratingIcon svg {
     width: 20px;
     height: 20px;
 }
- 
+
 .row1Title,
 .row2Title,
 .ratingTitle {
     color: var(--text-primary);
 }
- 
+
 /* ---------- Stat cards (top row) ---------- */
 .winrateCard,
 .accuracyCard,
@@ -169,7 +177,7 @@
     justify-content: space-between;
     gap: 8px;
 }
- 
+
 .row1Stat {
     color: var(--text-primary);
     font-size: clamp(1.8rem, 3vw, 2.75rem);
@@ -177,7 +185,7 @@
     line-height: 1;
     font-variant-numeric: tabular-nums;
 }
- 
+
 .improvementInfoContainer {
     display: flex;
     flex-wrap: wrap;
@@ -185,44 +193,56 @@
     gap: 6px;
     font-size: 0.85rem;
 }
- 
+
 .row1ImprovementStat {
     color: var(--success);
     font-weight: 600;
 }
- 
-.row1ImprovementText { color: var(--text-muted); }
- 
+
+.row1ImprovementText {
+    color: var(--text-muted);
+}
+
 /* ---------- Large cards (bottom row) ---------- */
 .ratingProgressCard,
 .recentGamesCard {
     gap: 16px;
 }
- 
-.recentGamesCard { overflow: auto; }
- 
+
+.recentGamesCard {
+    overflow: auto;
+}
+
 .timeControlOption {
     margin-left: auto;
-    padding: 6px 14px;
+    padding: 10px 18px;
+    min-width: 120px;
     border: 1px solid var(--border-primary);
     border-radius: 999px;
     background-color: var(--bg-elevated);
-    color: var(--text-secondary);
-    font-size: 0.85rem;
+    color: var(--text-primary);
+    color-scheme: dark;
+    /* dark native dropdown */
+    font-size: 1rem;
+    font-weight: 600;
     cursor: pointer;
 }
- 
+
 .timeControlOption:hover {
-    background-color: var(--card-hover);
+    border-color: var(--blue-primary);
+}
+
+.timeControlOption option {
+    background-color: var(--bg-elevated);
     color: var(--text-primary);
 }
- 
+
 .ratingChart {
     flex: 1;
     min-width: 0;
     min-height: 180px;
 }
- 
+
 .ratingFooter {
     display: flex;
     flex-wrap: wrap;
@@ -232,13 +252,13 @@
     padding-top: 16px;
     border-top: 1px solid var(--border-primary);
 }
- 
+
 .ratingLabel {
     display: block;
     color: var(--text-muted);
     font-size: 0.8rem;
 }
- 
+
 .ratingNum {
     color: var(--text-primary);
     font-size: 2rem;
@@ -246,7 +266,7 @@
     line-height: 1.1;
     font-variant-numeric: tabular-nums;
 }
- 
+
 .ratingProgress {
     display: inline-flex;
     align-items: center;
@@ -257,10 +277,15 @@
     font-size: 0.85rem;
     font-weight: 600;
 }
- 
-.ratingProgress.up { color: var(--success); }
-.ratingProgress.down { color: var(--danger, #ef4444); }
- 
+
+.ratingProgress.up {
+    color: var(--success);
+}
+
+.ratingProgress.down {
+    color: var(--danger, #ef4444);
+}
+
 /* ---------- Board ---------- */
 .boardDBContainer {
     grid-area: 2 / 2;
@@ -274,7 +299,7 @@
     padding: 16px;
     container-type: size;
 }
- 
+
 .tempBoard {
     grid-area: 2 / 2;
     place-self: center;
@@ -282,28 +307,194 @@
     height: auto;
     aspect-ratio: 1 / 1;
 }
- 
-.boardDBContainer .tempBoard { width: min(100cqw, 100cqh); }
- 
+
+.boardDBContainer .tempBoard {
+    width: min(100cqw, 100cqh);
+}
+
+/* ---------- Recent games ---------- */
+.gamesTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.gamesTable th {
+    padding: 0 4px 8px;
+    color: var(--text-muted);
+    font-weight: 500;
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.gamesTable td {
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.gamesTable tbody tr:hover {
+    background-color: var(--card-hover);
+}
+
+.gamesTable th:nth-child(2),
+.playersCell {
+    text-align: left;
+}
+
+.playerRow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.6;
+}
+
+.colorSquare {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    border-radius: 2px;
+    border: 1px solid var(--text-muted);
+}
+
+.colorSquare.white {
+    background-color: #fff;
+}
+
+.colorSquare.black {
+    background-color: #000;
+}
+
+.playerName {
+    color: var(--text-primary);
+}
+
+.playerRating {
+    color: var(--text-muted);
+}
+
+.timeIcon.bullet {
+    color: var(--warning);
+}
+
+.timeIcon.blitz {
+    color: #facc15;
+}
+
+.timeIcon.rapid {
+    color: var(--success);
+}
+
+.resultCell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+.scores {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+}
+
+.resultBadge {
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    color: #fff;
+}
+
+.resultBadge.win {
+    background-color: #5d9948;
+}
+
+.resultBadge.loss {
+    background-color: #c93a3a;
+}
+
+.resultBadge.draw {
+    background-color: var(--text-disabled);
+}
+
+/* Footer line on the top three cards */
+.improvementInfoContainer {
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-primary);
+}
+
+.row1ImprovementStat {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background-color: var(--bg-elevated);
+}
+
+.row1ImprovementStat svg {
+    width: 16px;
+    height: 16px;
+}
+
+.winrateGraph,
+.accuracyGraph {
+    display: none;
+}
+
+/* empty divs adding space under the line */
+
+.cardContainerParent {
+    grid-template-rows: minmax(190px, 28fr) minmax(360px, 72fr);
+}
+
 /* ---------- Narrow screens ---------- */
 @media (max-width: 1100px) {
     .parentDiv {
         height: auto;
         min-height: 100dvh;
         grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: 68px auto auto;
+        grid-template-rows: 80px auto auto;
         overflow: visible;
     }
-    .topNavBarDiv { grid-area: 1 / 1; overflow-x: auto; }
-    .cardContainerParent { grid-area: 2 / 1; overflow: visible; }
-    .boardDBContainer { grid-area: 3 / 1; container-type: normal; }
-    .tempBoard { grid-area: 3 / 1; width: min(100% - 32px, 600px); }
-    .boardDBContainer .tempBoard { width: min(100%, 600px); }
+
+    .topNavBarDiv {
+        grid-area: 1 / 1;
+        overflow-x: auto;
+    }
+
+    .cardContainerParent {
+        grid-area: 2 / 1;
+        overflow: visible;
+    }
+
+    .boardDBContainer {
+        grid-area: 3 / 1;
+        container-type: normal;
+    }
+
+    .tempBoard {
+        grid-area: 3 / 1;
+        width: min(100% - 32px, 600px);
+    }
+
+    .boardDBContainer .tempBoard {
+        width: min(100%, 600px);
+    }
 }
- 
+
 @media (max-width: 700px) {
+
     .cardContainerDivRow1,
-    .cardContainerDivRow2 { grid-template-columns: minmax(0, 1fr); }
-    .cardContainerParent { grid-template-rows: auto auto; }
+    .cardContainerDivRow2 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cardContainerParent {
+        grid-template-rows: auto auto;
+    }
 }
- 

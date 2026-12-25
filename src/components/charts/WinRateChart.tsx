@@ -6,55 +6,38 @@ import {
     LinearScale,
     PointElement,
     LineElement,
-    Title,
-    Tooltip,
-    Legend
+    Tooltip
 } from "chart.js";
 
 import { Line } from "react-chartjs-2";
 
-ChartJS.register(
-    CategoryScale,
-    LinearScale,
-    PointElement,
-    LineElement,
-    Title,
-    Tooltip,
-    Legend
-);
+ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Tooltip);
 
-const data = {
-    labels: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-    datasets: [
-        {
-            label: "Win Rate",
-            data: [55, 62, 48, 75, 80],
-            borderColor: "#38BDF8",
-            tension: 0.4
-        }
-    ]
-}
+export type RatingPoint = { date: string; rating: number };
 
 const options = {
     responsive: true,
     maintainAspectRatio: false,
-    plugins: {
-        legend: {
-            display: false
-        }
-    },
+    plugins: { legend: { display: false } },
     scales: {
-        y: {
-            min: 0,
-            max: 100,
-            ticks: {
-                callback: (value: string | number) => `${value}%`
-            }
-        }
+        y: { grace: "10%", ticks: { precision: 0 } }
     }
 };
 
-export default function WinRateChart() {                    {/**Example stuff rn */}
+export default function RatingChart({ points }: { points: RatingPoint[] }) {
+    const data = {
+        labels: points.map((p) => p.date),
+        datasets: [
+            {
+                label: "Rating",
+                data: points.map((p) => p.rating),
+                borderColor: "#3E96FA",
+                backgroundColor: "#3E96FA",
+                tension: 0.3
+            }
+        ]
+    };
+
     return (
         <div style={{ width: "100%", height: "250px" }}>
             <Line data={data} options={options} />
