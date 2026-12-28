@@ -84,6 +84,7 @@
 
 .notifButton {
     margin-left: auto;
+    margin-right: 2.5vw;
 }
 
 .notifButton:hover,

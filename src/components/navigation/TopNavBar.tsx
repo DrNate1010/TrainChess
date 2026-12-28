@@ -13,7 +13,7 @@ function TopNavBar() {
             <button className="trainingButton"><Dumbbell /> Training</button>
             <button className="progressButton"><TrendingUp size={30} /> Progress</button>
             <button className="notifButton"><Bell size={35} /></button>
-            <button className="profileButton"><CircleUserRound size={55} /></button>
+            <button className="profileButton"><CircleUserRound size={40} /></button>
         </div>
     );
 }
