@@ -25,20 +25,15 @@ export default function Dashboard() {
       <TopNavBar />
       <div className="cardContainerParent">
         <div className="cardContainerDivRow1">
-
           <WinRateCard />
           <AccuracyCard />
           <GamesAnalyzedCard />
         </div>
-
         <div className="cardContainerDivRow2">
-
           <RatingProgressCard />
-
           <RecentGamesCard />
         </div>
       </div>
-
       <div className = "boardDBContainer">
             <Image className="tempBoard" src={tempBoard as StaticImageData} alt='temporaryBoard' /> 
       </div>
