@@ -7,13 +7,13 @@ function TopNavBar() {
     return (
         <div className="topNavBarDiv">   
             <Image className="navBarLogo" src={logo as StaticImageData} alt='logo' />
-            <button className="dashboardButton"><House size={30} /> Dashboard</button>
-            <button className="analysisButton"><ChartNoAxesCombined /> Analysis</button>
-            <button className="openingsButton"><Book /> Openings</button>
-            <button className="trainingButton"><Dumbbell /> Training</button>
-            <button className="progressButton"><TrendingUp size={30} /> Progress</button>
-            <button className="notifButton"><Bell size={35} /></button>
-            <button className="profileButton"><CircleUserRound size={40} /></button>
+            <a href = "/" className="dashboardButton"><House size={30} /> Dashboard</a>
+            <a href = "/pages/analysis" className="analysisButton"><ChartNoAxesCombined /> Analysis</a>
+            <a href = "/pages/openings" className="openingsButton"><Book /> Openings</a>
+            <a href = "/pages/training" className="trainingButton"><Dumbbell /> Training</a>
+            <a href = "/pages/progress" className="progressButton"><TrendingUp size={30} /> Progress</a>
+            <a href = "https://example.com" className="notifButton"><Bell size={35} /></a>
+            <a href = "https://example.com" className="profileButton"><CircleUserRound size={40} /></a>
         </div>
     );
 }
