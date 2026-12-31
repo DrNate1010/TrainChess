@@ -1,4 +1,4 @@
-@import url('../globals.css');
+
 
 /* ---------- Page layout ---------- */
 .parentDiv {
@@ -56,6 +56,7 @@
     white-space: nowrap;
     cursor: pointer;
     transition: background-color 0.15s, color 0.15s;
+    text-decoration: none;
 }
 
 .dashboardButton:hover,
